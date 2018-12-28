@@ -63,6 +63,7 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
 
 >**相关文件：**<br>
 [TableView](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewController.swift) - [TableViewCell](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewCell.swift) - [地理位置信息](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceInfo.plist)
+<br>
 
 ***
 
@@ -86,9 +87,83 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
 
 ## 通讯界面（主界面）<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/main3.png"  width="30%" height="30%" align="right">
 <br>
+
 * 此界面包含四个原件：输入框、外星人图标、波形动态图、"断开连接"按钮和两个隐藏原件：信息弹窗、冲击波。
     * 输入框为普通的**UITextField**，不过为了方便使用，当用户进入编辑模式后会执行一段动画将整个界面上移使得输入框处于屏幕中心。
-```swift
-//等待版本更新
-```
+    ```swift
+        func //等待版本更新
+    ```
+
     * 外星人图标为一个UIImage，为其添加了手势，当_向两侧滑动_点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音。原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
+    * 对于波形图为一个具有动画的UIView，包含三个不同振幅波长和一个边框四个**CAShapeLayer**，动画效果通过**Timer.scheduledTimer**实现。
+    ```swift
+        //当前振幅与实际振幅的比值，用于开始/结束动画
+        var Wrate:CGFloat = 0.0
+        //flat为true时振幅比例0%，会显示一条直线
+        var flat:Bool = true{
+            didSet{
+                if flat{
+                    Wrate = 1.0
+                }else{
+                    Wrate = 0.0
+                }
+            }
+        }
+
+        //每隔0.1s刷新一次四层Layer
+        let timer = Timer.scheduledTimer(timeInterval: 0.1, target: self, selector: #selector(handleTimer), userInfo: nil, repeats: true)
+        RunLoop.current.add(timer, forMode: .commonModes)
+        @objc private func handleTimer()
+        {
+            //如果正处于开始阶段，需要将振幅从0%增加到100%
+            if !flat && Wrate < 1.0{
+                Wrate += 0.2
+                if Wrate > 1.0{
+                    Wrate = 1.0
+                }
+            }
+            //如果正处于结束阶段，需要将振幅从100%增加到0%
+            if flat && Wrate > 0{
+                Wrate -= 0.2
+                if(Wrate < 0){
+                    Wrate = 0
+                }
+            }
+            //绘制三个不同振幅的波形图
+            let path1 = UIBezierPath()
+            let path2 = UIBezierPath()
+            let path3 = UIBezierPath()
+            path1.move(to: CGPoint(x: margin, y: frame.height/2))
+            path2.move(to: CGPoint(x: margin, y: frame.height/2))
+            path3.move(to: CGPoint(x: margin, y: frame.height/2))
+            waveLayer1.strokeColor = getRandomColor().cgColor
+            waveLayer2.strokeColor = getRandomColor().cgColor
+            waveLayer3.strokeColor = getRandomColor().cgColor
+            var h1:CGFloat = 0
+            var h2:CGFloat = 0
+            var h3:CGFloat = 0
+            let dx:CGFloat = (frame.width - 2*margin) / 30
+            //随机生成30个振幅值连接成一个波形图
+            for _ in 1...30{
+                h1 = (CGFloat(Int(arc4random()%100)+1) - 50)*Wrate
+                h2 = (CGFloat(Int(arc4random()%50)+1) - 25)*Wrate
+                h3 = (CGFloat(Int(arc4random()%20)+1) - 10)*Wrate
+                h1 = h1 / 100 * (frame.height - margin * 2) + frame.height/2
+                h2 = h2 / 100 * (frame.height - margin * 2) + frame.height/2
+                h3 = h3 / 100 * (frame.height - margin * 2) + frame.height/2
+                path1.addLine(to: CGPoint(x: path1.currentPoint.x + dx, y: h1))
+                path2.addLine(to: CGPoint(x: path2.currentPoint.x + dx, y: h2))
+                path3.addLine(to: CGPoint(x: path3.currentPoint.x + dx, y: h3))
+            }
+            waveLayer1.path = path1.cgPath
+            waveLayer2.path = path2.cgPath
+            waveLayer3.path = path3.cgPath
+            //绘制彩色边框
+            ...
+        }
+
+    ```
+
+
+
+在使用**audioHandler**合并音频文件时会得到音频的时长，因此
