@@ -1,10 +1,10 @@
 ## 位置选择界面<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/province.png"  width="30%" height="30%" align="right">
 <br>
 
-* 位置选择界面是通过一个UITableView实现的，每个单元格都是可展开/收起的。
+* 位置选择界面是通过一个**UITableView**实现的，每个单元格都是可展开/收起的。
 <br>
 
-* 为实现展开/收起功能需要其控制器(provinceTableViewController)使用一个Bool数组`var selected:[Bool]`保存每个单元格当前是否处于展开状态，并在某个单元格被点击时重置其状态。
+* 为实现展开/收起功能需要其控制器(**provinceTableViewController**)使用一个**Bool**数组`var selected:[Bool]`保存每个单元格当前是否处于展开状态，并在某个单元格被点击时重置其状态。
 <br>
 
 * 可展开的单元格实际上即具有两种高度，当处于收起状态时其高度很小，不会显示下方的详细信息，当处于展开状态时高度为完整单元格的高度，即可以展示全部信息。
@@ -31,7 +31,7 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
     return height        
 }
 ```
-所有单元格的详细信息是在provinceInfo.plist文件中储存的，并且具有一个该位置的卫星图，因此不同单元格的描述文字+图片的高度不同，使用一个数组`var infoheight : [CGFloat]`储存所有单元格的高度，并在初始化每一个单元格时更新其完整高度。 <br><br>
+所有单元格的详细信息是在**[provinceInfo.plist](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceInfo.plist)**文件中储存的，并且具有一个该位置的卫星图，因此不同单元格的描述文字+图片的高度不同，使用一个数组`var infoheight : [CGFloat]`储存所有单元格的高度，并在初始化每一个单元格时更新其完整高度。 <br><br>
 这里使用如下方法获得描述信息字符串所需的矩形高度：
 ```swift
         let size = info.boundingRect(with: CGSize(width: InfoLabel.frame.width, height: 8000), options: .usesLineFragmentOrigin, attributes: [NSAttributedStringKey.font: InfoLabel.font], context: nil)
