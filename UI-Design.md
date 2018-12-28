@@ -13,9 +13,10 @@
 
 * 火箭图标为一个**UIButton**，一共使用了下列三个贴图： <br>
 <img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketSilent.imageset/silent.png"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketPrepare.imageset/rocket.png"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketGo.imageset/rocketGo.png">
-    * 通过三个贴图的切换实现了火箭的喷射动画，当点击此按钮时会执行一段动画模拟火箭发射之后通过segue切换到下一个界面。
-**相关文件：**<br>
+    * 通过三个贴图的切换实现了火箭的喷射动画，当点击此按钮时会执行一段动画模拟火箭发射之后通过segue切换到下一个界面。 <br>
+>**相关文件：**<br>
 [loginInfo](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/loginInfo.swift) - [LoginViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/LoginViewController.swift)
+
 
 ***
 
@@ -58,9 +59,20 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
         let size = info.boundingRect(with: CGSize(width: InfoLabel.frame.width, height: 8000), options: .usesLineFragmentOrigin, attributes: [NSAttributedStringKey.font: InfoLabel.font], context: nil)
 ```
 
+>**相关文件：**<br>
+[TableView](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewController.swift) - [TableViewCell](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewCell.swift) - [provinceInfo](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceInfo.plist)
+
 ***
 
 ## 连接界面<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/connect.png"  width="30%" height="30%" align="right">
 <br>
 
-* 此界面由两个
+* 在这个界面中会使用蓝牙连接功能，因此包含了**ViewController**具有一个一对蓝牙控制器**btCenter**和**btCommon**，蓝牙原理见[Connection](https://github.com/lengjiayi/LifeOnMars/wiki/Connection)
+* 此界面由四个部分组成，右上方显示其他用户身份信息的区域、外星人图标、提示气泡和下方的"下一个"按钮。
+    * 用户身份区域和注册界面的loginInfo实现类似，通过重写draw方法绘制边框和分割线。
+    * 外星人点击后会通过Segue切换到下一个界面。
+    * 提示气泡同样通过重写draw方法绘制
+    * 下一个为一个按钮，当点击后会更新用户身份信息为btCenter外设信息数组中的下一个用户信息。
+
+>**相关文件：**<br>
+[ViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/connectionViewController.swift) - [气泡提示框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/bubbleLogView.swift) - [用户信息框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/friendInfoBar.swift)
