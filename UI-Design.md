@@ -91,4 +91,4 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
 ```swift
 //等待版本更新
 ```
-    * 外星人图标为一个UIImage，为其添加了手势，当_向两侧滑动_点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音(原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator))
+    * 外星人图标为一个UIImage，为其添加了手势，当_向两侧滑动_点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音。原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
