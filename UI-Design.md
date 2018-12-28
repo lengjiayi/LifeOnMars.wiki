@@ -1,3 +1,24 @@
+## 注册界面<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/login.png"  width="30%" height="30%" align="right">
+<br>
+
+登陆界面包含三个区域，用户信息输入区域、下方的提示文本框和中间的火箭按钮。
+* 用户信息输入区域为一个**UIView**控件**loginInfo**，其包括了昵称输入框、性别选择器、分割线和边框。
+    * 姓名输入框即为一个普通的**UITextField**,在输入有效内容前禁止退出。
+    * 性别选择框为两个**UIButton**，当被点击时会变为蓝色并将另一个按钮变为白色。
+    * 为了显示分割线和边框重写了`override func draw(_ rect: CGRect)`方法，通过绘制直线和圆弧实现。
+<br>
+
+* 下方提示文本框为一个半透明**UITextField**控件，禁用了用户输入。
+<br>
+
+* 火箭图标为一个**UIButton**，一共使用了下列三个贴图： <br>
+<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketSilent.imageset/silent.png"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketPrepare.imageset/rocket.png"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketGo.imageset/rocketGo.png">
+    * 通过三个贴图的切换实现了火箭的喷射动画，当点击此按钮时会执行一段动画模拟火箭发射之后通过segue切换到下一个界面。
+**相关文件：**<br>
+[loginInfo](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/loginInfo.swift) - [LoginViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/LoginViewController.swift)
+
+***
+
 ## 位置选择界面<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/province.png"  width="30%" height="30%" align="right">
 <br>
 
@@ -36,3 +57,10 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
 ```swift
         let size = info.boundingRect(with: CGSize(width: InfoLabel.frame.width, height: 8000), options: .usesLineFragmentOrigin, attributes: [NSAttributedStringKey.font: InfoLabel.font], context: nil)
 ```
+
+***
+
+## 连接界面<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/connect.png"  width="30%" height="30%" align="right">
+<br>
+
+* 此界面由两个
