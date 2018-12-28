@@ -6,4 +6,4 @@
 * [Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
 * [Connection](https://github.com/lengjiayi/LifeOnMars/wiki/Connection)
 * [UI Design](https://github.com/lengjiayi/LifeOnMars/wiki/UI-Design)
-    * 位置选择界面
+    * [注册界面](https://github.com/lengjiayi/LifeOnMars/wiki/UI-Design#注册界面)
