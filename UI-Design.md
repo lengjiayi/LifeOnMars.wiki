@@ -88,15 +88,15 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
 ## 通讯界面（主界面）<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/main3.png"  width="30%" height="30%" align="right">
 <br>
 
-* 此界面包含四个原件：输入框、外星人图标、波形动态图、"断开连接"按钮和两个隐藏原件：信息弹窗、冲击波。
-    * 输入框为普通的**UITextField**，不过为了方便使用，当用户进入编辑模式后会执行一段动画将整个界面上移使得输入框处于屏幕中心。
+* 此界面包含四个原件：**输入框、外星人图标、波形动态图、"断开连接"按钮**和两个隐藏原件：**信息弹窗、冲击波**。
+    * **输入框**为普通的**UITextField**，不过为了方便使用，当用户进入编辑模式后会执行一段动画将整个界面上移使得输入框处于屏幕中心。
     ```swift
         func //等待版本更新
     ```
 
-    * 外星人图标为一个UIImage，为其添加了手势，当_向两侧滑动_点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音。原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
+    * **外星人图标**为一个UIImage，为其添加了手势，当__向两侧滑动__点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音。原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
     * 对于波形图为一个具有动画的UIView，包含三个不同振幅波长和一个边框四个**CAShapeLayer**，动画效果通过**Timer.scheduledTimer**实现。
-    ```swift
+        ```swift
         //当前振幅与实际振幅的比值，用于开始/结束动画
         var Wrate:CGFloat = 0.0
         //flat为true时振幅比例0%，会显示一条直线
@@ -162,8 +162,26 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
             ...
         }
 
-    ```
+        ```
+        * 在使用**audioHandler**合并音频文件时会得到音频的时长，因此可以设置定时器在音频播放完毕后结束波形动画。
+        ```swift
+        //获得合并后的wav文件和时长
+        let (duration,tmpdata) = audio.mergeWav(hexArray)
+        if tmpdata != nil{
+            audioPlayer = try! AVAudioPlayer(data: tmpdata!)
+            audioPlayer.prepareToPlay()
+            audioPlayer.play()
+            //在播放后结束波形动画
+            perform(#selector(silence), with: self, afterDelay: duration)
+            //清空输入框
+            inputTextField.text = ""
+        }
 
-
-
-在使用**audioHandler**合并音频文件时会得到音频的时长，因此
+        @objc private func silence(){
+            self.audioWave.flat = true
+            //信息弹窗执行消失动画
+            Disapear()
+        }
+        ```
+    * **信息弹窗**默认状态下为隐藏的，只有当发送信息/受到信息时才会通过渐变动画出现/消失。
+    * **冲击波**为默认状态下同样为隐藏的，在点击**外星人**会从屏幕下方火星中心开始发出一个冲击波直到渐变减弱到消失。
