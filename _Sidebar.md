@@ -4,3 +4,4 @@
 
 ## Codes
 * [Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
+* [Connection](https://github.com/lengjiayi/LifeOnMars/wiki/Connection)
