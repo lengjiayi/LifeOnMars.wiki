@@ -81,7 +81,7 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
 <br>
 
 >**相关文件：**<br>
-[ViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/connectionViewController.swift) - [气泡提示框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/bubbleLogView.swift) - [用户信息框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/friendInfoBar.swift)<br>
+[ViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/connectionViewController.swift) - [气泡提示框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/hitsView.swift) - [用户信息框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/friendInfoBar.swift)<br>
 
 ***
 
@@ -185,3 +185,6 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
         ```
     * **信息弹窗**默认状态下为隐藏的，只有当发送信息/受到信息时才会通过渐变动画出现/消失。
     * **冲击波**为默认状态下同样为隐藏的，在点击**外星人**会从屏幕下方火星中心开始发出一个冲击波直到渐变减弱到消失。
+
+>**相关文件：**<br>
+[ViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/mainViewController.swift) - [波形图](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/AudioWaveView.swift) - [信息弹窗](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/bubbleLogView.swift)
