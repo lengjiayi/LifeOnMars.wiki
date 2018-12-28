@@ -8,8 +8,6 @@
 * 每次的身份将在您结束程序后销毁，即每次开启您都可以为自己设置不同的身份。
 <br><br><br>
 * 设置完毕后点击屏幕中间的小火箭即可进入下一个界面。
-<br><br><br><br><br><br>
-<br><br><br><br><br><br>
 ### 2.省份选择<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/province.png"  width="30%" height="30%" align="right">
 * 所有"省份"都是火星上的位置，点击后会弹出简介，再次点击后收起简介。
 <br><br><br>
