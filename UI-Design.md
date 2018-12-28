@@ -94,7 +94,7 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
         func //等待版本更新
     ```
     * **"断开连接"按钮**即为普通的**UIButton**，点击后通过`UIView.dispose`方法返回连接界面。
-    * **外星人图标**为一个UIImage，为其添加了手势，当__向两侧滑动__点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音。原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
+    * **外星人图标**为一个UIImage，为其添加了手势，当 ~~向两侧滑动~~ 点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音。原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
     * 对于波形图为一个具有动画的UIView，包含三个不同振幅波长和一个边框四个**CAShapeLayer**，动画效果通过**Timer.scheduledTimer**实现。
         ```swift
         //当前振幅与实际振幅的比值，用于开始/结束动画
