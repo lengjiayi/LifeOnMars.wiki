@@ -11,6 +11,7 @@
 <br><br><br>
 * 设置完毕后点击屏幕中间的小火箭即可进入下一个界面。
 <br><br><br>
+***
 ### 2.省份选择<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/province.png"  width="30%" height="30%" align="right">
 <br><br><br>
 * "省份"即您在火星上的位置，不同的省份具有不同的"方言"。
@@ -21,7 +22,8 @@
 <br><br><br>
 * 确定您喜欢的省份后点击**确定**按钮进入下一个界面。
 <br><br><br>
-### 建立连接<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/connect.png"  width="30%" height="30%" align="right">
+***
+### 3.建立连接<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/connect.png"  width="30%" height="30%" align="right">
 <br><br><br>
 * 进入连接界面后点击屏幕下方的**下一个**按钮即可搜索您周围同样使用LifeOnMars的朋友，再次点击可以切换搜索到的用户，上方将显示Ta的虚拟身份信息。
 <br><br><br>
@@ -29,7 +31,8 @@
 <br><br><br>
 * 必须连接双方都建立连接后才可以进行通讯。
 <br><br><br>
-### 通讯
+***
+### 4.开始通讯
 <br><br><br>
 * 在双方都建立连接后即可进入通讯界面
 * 点击屏幕下方的半透明框输入您想说的话
