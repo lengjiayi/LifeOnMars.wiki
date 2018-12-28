@@ -15,7 +15,7 @@
 <img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketSilent.imageset/silent.png"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketPrepare.imageset/rocket.png"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/Assets.xcassets/Login/rocketGo.imageset/rocketGo.png">
     * 通过三个贴图的切换实现了火箭的喷射动画，当点击此按钮时会执行一段动画模拟火箭发射之后通过segue切换到下一个界面。 <br>
 >**相关文件：**<br>
-[loginInfo](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/loginInfo.swift) - [LoginViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/LoginViewController.swift)
+[注册信息框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/loginInfo.swift) - [ViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/LoginViewController.swift)
 
 
 ***
@@ -59,8 +59,10 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
         let size = info.boundingRect(with: CGSize(width: InfoLabel.frame.width, height: 8000), options: .usesLineFragmentOrigin, attributes: [NSAttributedStringKey.font: InfoLabel.font], context: nil)
 ```
 
+<br>
+
 >**相关文件：**<br>
-[TableView](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewController.swift) - [TableViewCell](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewCell.swift) - [provinceInfo](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceInfo.plist)
+[TableView](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewController.swift) - [TableViewCell](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceTableViewCell.swift) - [地理位置信息](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/provinceInfo.plist)
 
 ***
 
@@ -68,11 +70,25 @@ override func tableView(_ tableView: UITableView, heightForRowAt indexPath: Inde
 <br>
 
 * 在这个界面中会使用蓝牙连接功能，因此包含了**ViewController**具有一个一对蓝牙控制器**btCenter**和**btCommon**，蓝牙原理见[Connection](https://github.com/lengjiayi/LifeOnMars/wiki/Connection)
+<br>
+
 * 此界面由四个部分组成，右上方显示其他用户身份信息的区域、外星人图标、提示气泡和下方的"下一个"按钮。
     * 用户身份区域和注册界面的loginInfo实现类似，通过重写draw方法绘制边框和分割线。
     * 外星人点击后会通过Segue切换到下一个界面。
     * 提示气泡同样通过重写draw方法绘制
     * 下一个为一个按钮，当点击后会更新用户身份信息为btCenter外设信息数组中的下一个用户信息。
+<br>
 
 >**相关文件：**<br>
-[ViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/connectionViewController.swift) - [气泡提示框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/bubbleLogView.swift) - [用户信息框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/friendInfoBar.swift)
+[ViewController](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/connectionViewController.swift) - [气泡提示框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/bubbleLogView.swift) - [用户信息框](https://github.com/lengjiayi/LifeOnMars/blob/master/LifeOnMars/LifeOnMars/friendInfoBar.swift)<br>
+
+***
+
+## 通讯界面（主界面）<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/main3.png"  width="30%" height="30%" align="right">
+<br>
+* 此界面包含四个原件：输入框、外星人图标、波形动态图、"断开连接"按钮和两个隐藏原件：信息弹窗、冲击波。
+    * 输入框为普通的**UITextField**，不过为了方便使用，当用户进入编辑模式后会执行一段动画将整个界面上移使得输入框处于屏幕中心。
+```swift
+//等待版本更新
+```
+    * 外星人图标为一个UIImage，为其添加了手势，当_向两侧滑动_点击时会向已连接的另一台设备发送输入的信息并通过Translator转化为火星文文字和语音(原理见[Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator))
