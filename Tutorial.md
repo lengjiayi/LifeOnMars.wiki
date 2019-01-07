@@ -1,7 +1,7 @@
 **为了和其他设备通信，本产品需要获得蓝牙使用权限** <br>
 
 ***
-### 1.身份设置<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/login2.png"  width="30%" height="30%" align="right">
+### 1.身份设置<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/gif/login.gif"  width="30%" height="30%" align="right">
 <br><br><br>
 * 在使用本产品和朋友通讯前首先要为自己配置一个在火星上的虚拟身份，包括昵称和性别。
 <br><br><br>
@@ -12,7 +12,7 @@
 * 设置完毕后点击屏幕中间的小火箭即可进入下一个界面。
 <br><br><br>
 ***
-### 2.省份选择<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/province.png"  width="30%" height="30%" align="right">
+### 2.省份选择<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/gif/province.gif"  width="30%" height="30%" align="right">
 <br><br><br>
 * "省份"即您在火星上的位置，不同的省份具有不同的"方言"。
 <br><br><br>
@@ -37,8 +37,10 @@
 * 在双方都建立连接后即可进入通讯界面
 * 点击屏幕下方的半透明框输入您想说的话
 * 输入完成后点击绿色外星人即可发送信息，并将您的信息翻译成火星语朗读出来，在受到来讯时会朗读火星语并将火星语翻译成地球语言并以弹出气泡的形式展示。 <br>
+<img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/gif/main.gif"  width="30%" height="30%">
+<!--
 <img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/main1.png"  width="30%" height="30%"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/main2.png"  width="30%" height="30%"><img src="https://github.com/lengjiayi/LifeOnMars/blob/master/media/wikimedia/main3.png"  width="30%" height="30%">
-
+-->
 
 ***
 ### 5.彩蛋
