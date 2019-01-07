@@ -1,6 +1,6 @@
 ## [Installation](https://github.com/lengjiayi/LifeOnMars/wiki/Installtion)
 
-## [Tutorial](https://github.com/lengjiayi/LifeOnMars/wiki/Tutorial)
+## [Guidance](https://github.com/lengjiayi/LifeOnMars/wiki/Guidance)
 
 ## Codes
 * [Translator](https://github.com/lengjiayi/LifeOnMars/wiki/MarsTranslator)
