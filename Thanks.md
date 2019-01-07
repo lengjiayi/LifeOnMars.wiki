@@ -10,4 +10,4 @@
 - 感谢**Cartman, Windy**和**SpongeBob SquarePane**为app贡献了配音
 <br>
 
-- 感谢**Cartman**贡献了自己的一些脸部表情
+- **Cartman**还贡献了自己的一些脸部表情;)
