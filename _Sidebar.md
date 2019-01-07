@@ -10,3 +10,5 @@
     * [位置选择界面](https://github.com/lengjiayi/LifeOnMars/wiki/UI-Design#位置选择界面)
     * [连接界面](https://github.com/lengjiayi/LifeOnMars/wiki/UI-Design#连接界面)
     * [通讯界面（主界面）](https://github.com/lengjiayi/LifeOnMars/wiki/UI-Design#通讯界面主界面)
+
+## [Thanks](https://github.com/lengjiayi/LifeOnMars/wiki/Thanks)
