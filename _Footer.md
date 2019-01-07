@@ -1,1 +1,1 @@
-[Tutorial](https://github.com/lengjiayi/LifeOnMars/wiki/Tutorial) - [lengjiayi](https://github.com/lengjiayi) - [Thanks](https://github.com/lengjiayi/LifeOnMars/wiki/Thanks)
+[Guidance](https://github.com/lengjiayi/LifeOnMars/wiki/Guidance) - [lengjiayi](https://github.com/lengjiayi) - [Thanks](https://github.com/lengjiayi/LifeOnMars/wiki/Thanks)
